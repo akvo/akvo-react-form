@@ -7409,10 +7409,10 @@ var validateDependency = function validateDependency(dependency, value) {
     return ((_intersection = lodash.intersection(dependency.options, value)) === null || _intersection === void 0 ? void 0 : _intersection.length) > 0;
   }
   var valid = false;
-  if (dependency !== null && dependency !== void 0 && dependency.min) {
+  if (typeof (dependency === null || dependency === void 0 ? void 0 : dependency.min) !== 'undefined') {
     valid = value >= dependency.min;
   }
-  if (dependency !== null && dependency !== void 0 && dependency.max) {
+  if (typeof (dependency === null || dependency === void 0 ? void 0 : dependency.max) !== 'undefined') {
     valid = value <= dependency.max;
   }
   if (dependency !== null && dependency !== void 0 && dependency.equal) {
