@@ -37,6 +37,17 @@ describe('validateDependency', () => {
     expect(validateDependency(dep, 15)).toBe(false);
   });
 
+  test('should honor a zero threshold (min: 0 / max: 0)', () => {
+    // Regression for #196: `min: 0` is falsy, so the old `if (dependency.min)`
+    // guard skipped the clause and returned false, while the backend treated
+    // the same dependency as met — hiding a required question and 400'ing
+    // submission with "Required answers missing".
+    expect(validateDependency({ id: 1, min: 0 }, 5)).toBe(true);
+    expect(validateDependency({ id: 1, min: 0 }, 0)).toBe(true);
+    expect(validateDependency({ id: 1, max: 0 }, 0)).toBe(true);
+    expect(validateDependency({ id: 1, max: 0 }, 1)).toBe(false);
+  });
+
   test('should validate equal dependency', () => {
     const dep = { id: 1, equal: 'test' };
     expect(validateDependency(dep, 'test')).toBe(true);
