@@ -205,10 +205,14 @@ export const validateDependency = (dependency, value) => {
     return intersection(dependency.options, value)?.length > 0;
   }
   let valid = false;
-  if (dependency?.min) {
+  // Presence check, not truthiness: `min: 0` / `max: 0` are falsy, so
+  // `if (dependency.min)` silently dropped a zero threshold and the clause
+  // never applied, hiding a dependent question the backend still treats as
+  // required (it keys on presence: `"min" not in dep`). See issue #196.
+  if (typeof dependency?.min !== 'undefined') {
     valid = value >= dependency.min;
   }
-  if (dependency?.max) {
+  if (typeof dependency?.max !== 'undefined') {
     valid = value <= dependency.max;
   }
   if (dependency?.equal) {
